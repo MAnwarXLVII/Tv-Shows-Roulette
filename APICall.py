@@ -23,7 +23,7 @@ def call_API():
         sys.exit(1)
     
     finally:
-        print(get_shows_and_genres(response.json()))
+        return get_shows_and_genres(response.json())
     
 
 def get_shows_and_genres(shows):
