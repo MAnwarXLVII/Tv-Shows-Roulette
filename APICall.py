@@ -34,7 +34,12 @@ def get_shows_and_genres(shows):
         shows_list.append({"id": show["id"], "name": show["name"], "genres": show["genres"], "rating":show["rating"]["average"], "summary": show["summary"]})
         genres.update(show["genres"])
 
-    return [genres, shows_list]
+    result = [[],shows_list]
+
+    for genre in genres:
+        result[0].append(genre.lower())
+
+    return result
 
 
 if __name__ == "__main__":
