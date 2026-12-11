@@ -10,20 +10,20 @@ def call_API():
         response.raise_for_status()
         
         # error handling
-    except requests.exceptions.Timeout:
+    except exceptions.Timeout:
         print("The request timed out!")
-        sys.exit(1)
+        exit(1)
 
-    except requests.exceptions.ConnectionError:
+    except exceptions.ConnectionError:
         print("Could not connect to TVmaze!")
-        sys.exit(1)
+        exit(1)
 
-    except requests.exceptions.HTTPError as e:
+    except exceptions.HTTPError as e:
         print(f"HTTP error:", e)
-        sys.exit(1)
+        exit(1)
     
-    finally:
-        return get_shows_and_genres(response.json())
+
+    return get_shows_and_genres(response.json())
     
 
 def get_shows_and_genres(shows):
@@ -36,10 +36,7 @@ def get_shows_and_genres(shows):
 
     result = [[],shows_list]
 
-    for genre in genres:
-        result[0].append(genre.lower())
-
-    return result
+    return return [genre.lower() for genre in genres], shows_list
 
 
 if __name__ == "__main__":
