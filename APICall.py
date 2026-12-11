@@ -36,7 +36,7 @@ def get_shows_and_genres(shows):
 
     result = [[],shows_list]
 
-    return return [genre.lower() for genre in genres], shows_list
+    return [genre.lower() for genre in genres], shows_list
 
 
 if __name__ == "__main__":
